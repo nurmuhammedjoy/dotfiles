@@ -1,17 +1,26 @@
-pkg update
 
-pkg install zsh starship fzf fd lsd git
+#!/data/data/com.termux/files/usr/bin/bash
+
+set -e
+
+DOTFILES="https://github.com/nurmuhammedjoy/dotfiles.git"
+
+pkg update -y
+pkg upgrade -y
+
+pkg install -y zsh starship fzf fd lsd git curl wget nano unzip
 
 mkdir -p ~/.zsh
 
 git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions ~/.zsh/zsh-autosuggestions
-
 git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting ~/.zsh/zsh-syntax-highlighting
 
-cd ~
+rm -rf ~/dotfiles
+git clone "$DOTFILES" ~/dotfiles
 
-git clone https://github.com/nurmuhammedjoy/dotfiles.git
+cp -rf ~/dotfiles/. ~/
 
-cd dotfiles
+chsh -s zsh || true
 
-cp -r * ~/
+exec zsh
+
